@@ -61,12 +61,12 @@ APT installs the packages' library dependencies automatically.
 | `i3-wm` | Window manager; also supplies `i3-msg` and `i3-nagbar`. |
 | `bspwm`, `sxhkd`, `x11-utils` | Alternative session, hotkeys, and X11 window-property rules; see [bspwm.md](bspwm.md). |
 | `polybar` | Optional fallback bar. |
-| `rofi` | Default application launcher and `greenpower.sh` power menu. |
+| `rofi` | Application launcher, wallpaper picker, and `greenpower.sh` power menu. |
 | `picom` | Distribution compositor fallback; smooth tiling uses upstream Picom 13 via Nix (see below). |
 | `kitty`, `thunar`, `mpv` | Terminal and file-manager shortcuts; configured media player. |
 | `dex` | Starts XDG autostart applications when i3 starts. |
 | `xss-lock`, `i3lock` | Screen locking, including before suspend. |
-| `feh` | Sets the i3 wallpaper. |
+| `feh` | Sets the wallpaper in i3 and bspwm. |
 | `flameshot` | Full-desktop and selected-area screenshots, saved to disk and copied to the clipboard. |
 | `network-manager`, `network-manager-gnome` | Network service and `nm-applet` system-tray applet. |
 | `kdeconnect` | `kdeconnect-indicator` autostart and device integration. |

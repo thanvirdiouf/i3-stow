@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Pick and restore the shared X11 wallpaper using Rofi and feh."""
+import argparse
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+IMAGE_EXTENSIONS = {'.bmp', '.gif', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp'}
+THEME = '''
+window { width: 40%; height: 0px; padding: 12px; background-image: none; }
+mainbox { spacing: 8px; padding: 8px; }
+listview { lines: 5; fixed-height: false; }
+element { padding: 4px 8px; }
+element-icon { size: 64px; }
+element-text { vertical-align: 0.5; }
+'''
+
+
+def choose_wallpaper(directory, default):
+    try:
+        directory.mkdir(parents=True)
+    except FileExistsError:
+        pass
+    else:
+        if default.is_file():
+            (directory / 'Default.jpg').symlink_to(default)
+
+    images = sorted(
+        (path for path in directory.iterdir()
+         if path.suffix.lower() in IMAGE_EXTENSIONS and path.is_file()),
+        key=lambda path: (path.name.casefold(), path.name),
+    )
+    if not images:
+        subprocess.run(['rofi', '-e', f'Add wallpaper images to {directory}'])
+        return None
+
+    rows = []
+    for path in images:
+        label = path.name.replace('\n', ' ').replace('\r', ' ')
+        # These separators are reserved by Rofi's row and icon protocols.
+        if '\n' not in str(path) and '\x1f' not in str(path):
+            label += f'\0icon\x1f{path}'
+        rows.append(os.fsencode(label) + b'\n')
+
+    result = subprocess.run(
+        ['rofi', '-dmenu', '-i', '-no-custom', '-format', 'i', '-p', 'Wallpaper',
+         '-show-icons', '-theme-str', THEME],
+        input=b''.join(rows), stdout=subprocess.PIPE,
+    )
+    if result.returncode or not result.stdout.strip().isdigit():
+        return None
+    index = int(result.stdout)
+    return images[index] if index < len(images) else None
+
+
+def apply_wallpaper(path):
+    result = subprocess.run(['feh', '--no-fehbg', '--bg-fill', '--', str(path)])
+    if result.returncode:
+        raise OSError(f'Could not set wallpaper: {path}')
+
+
+def restore_wallpaper(state, directory, default):
+    try:
+        name = os.fsdecode(state.read_bytes())
+    except FileNotFoundError:
+        name = ''
+    if name and Path(name).name == name:
+        saved = directory / name
+        if saved.is_file():
+            try:
+                apply_wallpaper(saved)
+            except OSError as error:
+                print(f'wallpaper-switcher: {error}', file=sys.stderr)
+            else:
+                return
+    apply_wallpaper(default)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--restore', action='store_true', help='restore the last wallpaper')
+    args = parser.parse_args()
+
+    config = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config')
+    directory = config / 'wallpapers'
+    default = config / 'i3/wall.jpg'
+    state_home = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state')
+    state_dir = state_home / 'wallpaper-switcher'
+    state = state_dir / 'selected'
+
+    try:
+        if not args.restore:
+            selected = choose_wallpaper(directory, default)
+            if selected is None:
+                return 0
+        state_dir.mkdir(parents=True, exist_ok=True)
+        # Keep the displayed and saved choices in sync across simultaneous calls.
+        with (state_dir / 'lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if args.restore:
+                restore_wallpaper(state, directory, default)
+            else:
+                with TemporaryDirectory(dir=state_dir) as staging:
+                    pending = Path(staging) / 'selected'
+                    pending.write_bytes(os.fsencode(selected.name))
+                    apply_wallpaper(selected)
+                    pending.replace(state)
+    except OSError as error:
+        print(f'wallpaper-switcher: {error}', file=sys.stderr)
+        if not args.restore and error.filename != 'rofi':
+            try:
+                subprocess.run(['rofi', '-e', str(error)])
+            except OSError:
+                pass
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

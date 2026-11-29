@@ -8,6 +8,8 @@ super + b
     helium
 super + a
     rofi -show drun
+super + shift + w
+    "$HOME/.local/bin/wallpaper-switcher"
 super + F12
     sh "$HOME/.config/quickshell/control.sh" monitor
 super + BackSpace

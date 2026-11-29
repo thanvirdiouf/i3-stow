@@ -31,8 +31,8 @@ bindsym $mod+Shift+d exec --no-startup-id i3-msg -t send_tick dwindle-toggle
 # Both entry points use the same foreground locker for the suspend handshake.
 exec --no-startup-id xss-lock --transfer-sleep-lock -- "$HOME/.config/i3/lock.sh"
 bindsym $mod+l exec --no-startup-id "$HOME/.config/i3/lock.sh"
-# Using exec_always ensures the wallpaper is set even when you reload i3
-exec_always --no-startup-id feh --bg-fill ~/.config/i3/wall.jpg
+# Restore the selected wallpaper at startup and on i3 restart.
+exec_always --no-startup-id python3 "$HOME/.local/bin/wallpaper-switcher" --restore
 
 # Quickshell starts the top bar and its legacy tray bridge.
 exec --no-startup-id nixGL quickshell --no-duplicate
@@ -85,6 +85,7 @@ bindsym $mod+b exec --no-startup-id helium
 bindsym $mod+q kill
 
 bindsym $mod+a exec --no-startup-id rofi -show drun
+bindsym $mod+Shift+w exec --no-startup-id python3 "$HOME/.local/bin/wallpaper-switcher"
 bindsym $mod+F12 exec --no-startup-id sh "$HOME/.config/quickshell/control.sh" monitor
 bindsym $mod+BackSpace exec --no-startup-id ~/.config/rofi/greenpower.sh
 

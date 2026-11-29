@@ -30,7 +30,7 @@ def main():
             ['nm-applet'], ['kdeconnect-indicator'],
             ['/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1'],
             ['dex', '--autostart', '--environment', 'bspwm'],
-            ['feh', '--bg-fill', str(config / 'i3/wall.jpg')],
+            [str(Path.home() / '.local/bin/wallpaper-switcher'), '--restore'],
         ]
         def stop(*_):
             raise SystemExit()

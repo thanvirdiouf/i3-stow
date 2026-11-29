@@ -51,6 +51,7 @@ within one second, including title changes that bspwm does not publish.
 | --- | --- |
 | Super+Enter / E / B | Kitty / Thunar / Helium |
 | Super+A / Backspace / F12 | Rofi / confirmed power menu / resource monitor |
+| Super+Shift+W | Choose a wallpaper from `~/.config/wallpapers/` |
 | Super+L | Shared native i3lock wrapper |
 | Super+Q | Request that the focused application close |
 | Super+arrows or J/K/U/semicolon | Focus west/south/north/east |
@@ -124,8 +125,8 @@ momentum into one switch per scroll burst.
 - LocalSend, Gedit, Bluetooth/audio settings, and KDE Connect utility windows
   float and center. The Quickshell monitor floats with its own border.
 
-The existing i3 files continue to provide the shared wallpaper and locker.
-They are reusable assets/scripts; bspwm does not start i3 or its dwindle helper.
+The wallpaper picker shares your last selection with i3. The bundled fallback
+wallpaper and lock script live in `.config/i3`.
 The Polybar fallback remains configured for i3, rather than being started here.
 
 ## Validation

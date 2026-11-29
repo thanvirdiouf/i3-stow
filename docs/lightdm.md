@@ -4,7 +4,7 @@
 
 The theme uses LightDM GTK Greeter with the Dracula palette from
 [Quickshell](../.config/quickshell/Theme.qml), JetBrains Mono Nerd Font, and the
-same wallpaper as i3 and bspwm. The login card sits to the right of the
+bundled desktop wallpaper. The login card sits to the right of the
 wallpaper portrait. The panel carries the clock and the greeter's native
 session, language, keyboard layout, accessibility, and power controls.
 

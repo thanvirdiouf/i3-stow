@@ -75,7 +75,7 @@ show the idle and simulated typing states.
 - **bspwm + sxhkd:** an alternative session with native longest-side tiling and the same applications, shortcuts, Quickshell bar, and lockscreen. See the [bspwm guide](docs/bspwm.md).
 - **Picom + kitty:** animated tile resizing with upstream Picom 13, blur, shadows, and Catppuccin Mocha terminal colors.
 - **Lockscreen:** a Superman shield on a spinning purple ball animated by Picom, with native i3lock authentication.
-- **LightDM:** the GTK login screen shares the desktop wallpaper, rounded Dracula panels, and JetBrains Mono. See the [LightDM guide](docs/lightdm.md).
+- **LightDM:** the GTK login screen uses the bundled wallpaper, rounded Dracula panels, and JetBrains Mono. See the [LightDM guide](docs/lightdm.md).
 - **Rofi:** default application launcher and a power menu with confirmation prompts.
 - **Polybar:** a fallback bar with audio and brightness controls.
 - **Quickshell:** a full-width top bar and live resource monitor sharing the desktop's Dracula palette.
@@ -98,12 +98,18 @@ machine-specific adjustments. Stow links configurations; it does not install app
 | --- | --- |
 | `Super+Enter` | Open kitty |
 | `Super+A` / `Super+Backspace` | Rofi launcher / power menu |
+| `Super+Shift+W` | Choose a wallpaper in i3 or bspwm |
 | `Super+F12` | Quickshell system monitor |
 | `Super+1`–`0` | Switch workspace |
 | `Super+Shift+D` | Toggle dwindle autotiling |
 | `Super+L` | Lock the screen |
 | `Print` / `Shift+Print` | Full-desktop / area screenshot |
 | `Super+Shift+C` | Reload i3 |
+
+Put your images in `~/.config/wallpapers/` and press `Super+Shift+W` to browse
+their thumbnails. Type to filter, press Enter to apply, or Escape to cancel.
+The picker creates the folder with the bundled wallpaper on first use if needed.
+i3 and bspwm restore your last selection when they start.
 
 More bindings are in the [i3 config](.config/i3/config). The [bspwm guide](docs/bspwm.md)
 explains its equivalent controls and native layout choices.
