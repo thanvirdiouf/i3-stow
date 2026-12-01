@@ -4,13 +4,7 @@
 
 My Linux/X11 desktop, with i3 and bspwm sessions, managed with GNU Stow.
 
-![i3 desktop with rounded purple borders and a translucent kitty terminal](docs/screenshots/desktop.png)
-
-## Polybar fallback
-
-Workspaces, window title, clock, volume, battery, brightness, and system tray.
-
-![Polybar close-up showing workspace buttons, clock, audio, battery, brightness, and tray](docs/screenshots/polybar.png)
+![i3 desktop with the full-width Quickshell bar and a translucent Kitty terminal](docs/screenshots/desktop.png)
 
 ## Quickshell
 
@@ -22,6 +16,8 @@ The bar shows live CPU and RAM percentages. Hover for per-core usage and tempera
 or click to open the full monitor. The monitor shows CPU, GPU/VRAM, RAM, disk, network, hardware
 temperatures, and process statistics. The application button opens the existing
 Rofi launcher.
+
+![Quickshell bar showing workspaces, the focused window, clock, CPU, and RAM](docs/screenshots/quickshell.png)
 
 Run with `nixGL quickshell`. See the [Quickshell setup notes](docs/setup.md#quickshell)
 for dependencies, the legacy tray bridge, and switching back to Polybar.
@@ -42,11 +38,26 @@ on the current monitor, down selects the next, and both directions wrap.
 
 ![CPU, GPU and VRAM, memory, temperatures, disk, network, and processes](docs/screenshots/quickshell-monitor.png)
 
+## Wallpaper switcher
+
+Put your images in `~/.config/wallpapers/` and press **Super+Shift+W** to browse
+their thumbnails. Type to filter, press Enter to apply, or Escape to cancel.
+The picker creates the folder with the bundled wallpaper if needed. i3 and bspwm
+restore your last selection when they start.
+
+![Rofi wallpaper picker with a search field and image thumbnails](docs/screenshots/wallpaper-switcher.png)
+
 ## Rofi launcher and power menu
 
 | Application launcher | Power menu |
 | --- | --- |
-| ![Rofi application launcher with Dracula colors](docs/screenshots/rofi-launcher.png) | ![Rofi power menu with Dracula colors](docs/screenshots/rofi-power-menu.png) |
+| <img src="docs/screenshots/rofi-launcher.png" alt="Rofi application launcher with Dracula colors" width="400"> | <img src="docs/screenshots/rofi-power-menu.png" alt="Rofi power menu with Dracula colors" width="400"> |
+
+## Polybar fallback
+
+Workspaces, window title, clock, volume, battery, brightness, and system tray.
+
+![Polybar close-up showing workspace buttons, clock, audio, battery, brightness, and tray](docs/screenshots/polybar.png)
 
 <details>
 <summary>Dwindle tiling preview</summary>
@@ -105,11 +116,6 @@ machine-specific adjustments. Stow links configurations; it does not install app
 | `Super+L` | Lock the screen |
 | `Print` / `Shift+Print` | Full-desktop / area screenshot |
 | `Super+Shift+C` | Reload i3 |
-
-Put your images in `~/.config/wallpapers/` and press `Super+Shift+W` to browse
-their thumbnails. Type to filter, press Enter to apply, or Escape to cancel.
-The picker creates the folder with the bundled wallpaper on first use if needed.
-i3 and bspwm restore your last selection when they start.
 
 More bindings are in the [i3 config](.config/i3/config). The [bspwm guide](docs/bspwm.md)
 explains its equivalent controls and native layout choices.
