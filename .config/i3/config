@@ -77,7 +77,7 @@ for_window [class="(?i)^(localsend(_app)?|org[.]localsend[.]localsend_app|gedit|
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec sh "$HOME/.config/kitty/start.sh"
 bindsym $mod+e exec thunar
 # Disable startup tracking so Helium opens on the current workspace.
 bindsym $mod+b exec --no-startup-id helium

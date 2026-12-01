@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Familiar muscle memory, with bspwm-native tree operations.
 super + Return
-    kitty
+    sh "$HOME/.config/kitty/start.sh"
 super + e
     thunar
 super + b
